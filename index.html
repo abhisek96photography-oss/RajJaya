@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#260d12">
+  <meta name="description" content="A Bengali wedding invitation celebrating Raj and Jaya — 12 February 2027, with reception on 14 February 2027.">
+  <title>Raj & Jaya | A Bengali Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine:#3a111b; --wine2:#571d29; --gold:#c9a45d; --gold2:#e8cf91;
+      --ivory:#f8f0df; --ink:#38252a; --muted:#806b65; --leaf:#5e6943;
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --bengali:"Noto Serif Bengali", serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--serif);font-size:18px}
+    button,a{font:inherit}
+    a{color:inherit}
+    .opening{
+      position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;
+      padding:24px;background:
+      radial-gradient(ellipse at center,rgba(118,67,49,.42),transparent 55%),
+      linear-gradient(135deg,#1c080d,#3a111b 52%,#1b090e);
+      color:var(--ivory);transition:opacity .9s ease,visibility .9s ease;
+    }
+    .opening::before,.opening::after{content:"";position:absolute;inset:15px;border:1px solid rgba(201,164,93,.48);pointer-events:none}
+    .opening::after{inset:23px;border:1px solid rgba(201,164,93,.18)}
+    .opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .open-inner{max-width:560px;position:relative;z-index:1}
+    .topline{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
+    .ornament{color:var(--gold);font-size:28px;letter-spacing:.35em;margin:18px 0}
+    .opening h1{font-weight:400;font-size:clamp(56px,12vw,90px);line-height:.9;margin:22px 0 12px;color:#f5e8cb}
+    .opening h1 span{font-family:"Great Vibes",cursive;color:var(--gold2);font-size:.78em}
+    .opening .bengali{font-family:var(--bengali);font-size:18px;color:#e8cf91;line-height:1.9}
+    .open-hint{margin:30px 0 15px;color:#eadfc8;font-size:15px;letter-spacing:.08em}
+    .open-btn{
+      border:1px solid var(--gold);background:linear-gradient(135deg,#e5c985,#b88d48);
+      color:#321019;padding:15px 29px;border-radius:2px;letter-spacing:.16em;text-transform:uppercase;
+      font-size:12px;cursor:pointer;box-shadow:0 8px 30px #0005;transition:transform .25s,box-shadow .25s
+    }
+    .open-btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px #0007}
+    .small-note{font-size:12px;color:#c9b69a;margin-top:17px;letter-spacing:.06em}
+    .page{overflow:hidden}
+    .hero{
+      min-height:92vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+      padding:100px 22px 80px;color:var(--ivory);
+      background:linear-gradient(#260d12a8,#260d12b8),url("assets/wedding-1.webp") center 36%/cover no-repeat;
+    }
+    .hero:after{content:"";position:absolute;inset:18px;border:1px solid #d5b87999;pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:760px}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold2)}
+    .hero h2{font-size:clamp(58px,11vw,108px);font-weight:400;line-height:.82;margin:24px 0 14px}
+    .hero h2 span{font-family:"Great Vibes",cursive;color:var(--gold2);font-size:.72em}
+    .hero .bengali{font-family:var(--bengali);font-size:clamp(17px,3vw,23px);line-height:1.9;color:#f3dfb8}
+    .hero-date{margin-top:27px;letter-spacing:.22em;text-transform:uppercase;color:#f4e7ce;font-size:14px}
+    .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;color:#ead9b5}
+    .section{padding:78px 20px}
+    .section-inner{width:min(100%,980px);margin:auto}
+    .section-title{text-align:center;margin-bottom:38px}
+    .section-title .bengali{font-family:var(--bengali);font-size:15px;color:var(--leaf);letter-spacing:.08em}
+    .section-title h3{font-size:clamp(38px,7vw,58px);font-weight:400;color:var(--wine);margin:8px 0 0}
+    .rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:18px auto}
+    .rule:before,.rule:after{content:"";height:1px;width:65px;background:var(--gold)}
+    .intro{background:var(--ivory);text-align:center}
+    .intro-copy{max-width:700px;margin:auto;font-size:23px;line-height:1.55;color:#6c5350}
+    .intro-copy strong{color:var(--wine);font-weight:600}
+    .family-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:34px auto 0;max-width:700px}
+    .family{padding:22px 15px;border-top:1px solid #c6a66b;border-bottom:1px solid #c6a66b}
+    .family small{display:block;text-transform:uppercase;letter-spacing:.18em;color:var(--leaf);font-size:11px;margin-bottom:10px}
+    .family p{margin:4px 0;font-size:20px}
+    .family .parent{font-size:18px;color:#705b56}
+    .events{background:#efe3cf;position:relative}
+    .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .event-card{background:#fbf6ec;border:1px solid #d8c49d;padding:30px 25px;text-align:center;position:relative;box-shadow:0 12px 32px #4a1b1510}
+    .event-card:before{content:"";position:absolute;inset:8px;border:1px solid #dfcda9;pointer-events:none}
+    .event-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf)}
+    .event-card h4{font-size:36px;font-weight:500;color:var(--wine);margin:12px 0 2px}
+    .event-date{font-size:23px;color:#9a6d37;margin:6px 0 18px}
+    .event-card p{line-height:1.4;margin:8px 0;color:#66524d}
+    .event-card .venue{font-size:23px;color:var(--wine);font-weight:600}
+    .map-btn,.text-btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:17px;
+      padding:11px 17px;border:1px solid var(--gold);color:var(--wine);text-decoration:none;
+      text-transform:uppercase;font-size:11px;letter-spacing:.12em;transition:.2s
+    }
+    .map-btn:hover,.text-btn:hover{background:var(--wine);color:var(--ivory);border-color:var(--wine)}
+    .countdown-wrap{background:var(--wine);color:var(--ivory);padding:58px 20px;text-align:center}
+    .countdown-wrap h3{font-size:38px;font-weight:400;margin:0 0 7px}
+    .countdown-wrap .sub{color:var(--gold2);letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+    .countdown{display:flex;justify-content:center;gap:clamp(12px,4vw,42px);margin:28px auto 0}
+    .timebox{min-width:58px}
+    .timebox strong{display:block;font-size:clamp(34px,7vw,52px);font-weight:400;color:var(--gold2);line-height:1}
+    .timebox span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e8d9bd}
+    .gallery{background:#faf5e9}
+    .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .gallery figure{margin:0;overflow:hidden;position:relative;background:#dfcfb3}
+    .gallery img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s}
+    .gallery figure:hover img{transform:scale(1.035)}
+    .closing{background:linear-gradient(#2b0d14ed,#2b0d14ed),url("assets/wedding-4.webp") center/cover;color:var(--ivory);text-align:center;padding:80px 20px}
+    .closing h3{font-size:clamp(38px,7vw,58px);font-weight:400;margin:0 0 10px}
+    .closing .bengali{font-family:var(--bengali);color:var(--gold2);line-height:2}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0}
+    .contact-actions a{border:1px solid #c9a45d;color:#f8f0df;text-decoration:none;padding:12px 17px;font-size:13px;letter-spacing:.04em}
+    .contact-actions a:hover{background:#c9a45d;color:#2b0d14}
+    .rsvp{color:#e7d9c2;font-size:15px;line-height:1.8}
+    .brand{padding:28px 20px 36px;background:#080808;text-align:center}
+    .brand img{width:min(100%,480px);height:auto;display:block;margin:auto}
+    .brand p{color:#c6a76a;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:14px 0 0}
+    .music-toggle{position:fixed;right:17px;bottom:17px;z-index:10;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#321019;color:var(--gold2);font-size:18px;cursor:pointer;box-shadow:0 5px 20px #0003}
+    .music-toggle[hidden]{display:none}
+    .footer-note{text-align:center;background:#080808;color:#88765c;font-size:10px;padding:0 15px 18px;letter-spacing:.1em}
+    @media(max-width:680px){
+      .hero{min-height:82vh;background-position:48% center}
+      .section{padding:62px 17px}
+      .event-grid{grid-template-columns:1fr}
+      .family-grid{gap:12px}
+      .family p{font-size:18px}
+      .family .parent{font-size:16px}
+      .intro-copy{font-size:20px}
+      .gallery-grid{gap:10px}
+      .event-card{padding:25px 17px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="opening" id="opening" aria-label="Wedding invitation cover">
+    <div class="open-inner">
+      <div class="topline">The House of Tales invites you</div>
+      <div class="ornament">✦ ❧ ✦</div>
+      <div class="bengali">শুভ বিবাহ · মঙ্গলময় পরিণয়</div>
+      <h1>Raj <span>&</span> Jaya</h1>
+      <div class="ornament">❧ ❖ ❧</div>
+      <p class="open-hint">A celebration of love, tradition & togetherness</p>
+      <button class="open-btn" id="openInvite" type="button">✧ &nbsp; Open the Invitation &nbsp; ✧</button>
+      <div class="small-note">Tap to unveil your invitation and begin the shehnai melody</div>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">With the blessings of our families</div>
+        <h2>Raj <span>&</span> Jaya</h2>
+        <div class="bengali">শুভ পরিণয় · এক নতুন পথচলার শুরু</div>
+        <div class="rule">✦</div>
+        <div class="hero-date">12 February 2027 &nbsp; · &nbsp; Kolkata</div>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE &nbsp; ↓</div>
+    </header>
+
+    <section class="section intro">
+      <div class="section-inner">
+        <div class="section-title">
+          <div class="bengali">সাদর আমন্ত্রণ</div>
+          <h3>With joy in our hearts</h3>
+          <div class="rule">❧</div>
+        </div>
+        <p class="intro-copy">
+          Together with their families,<br>
+          <strong>Raj</strong> and <strong>Jaya</strong><br>
+          invite you to join them as they begin<br>
+          their beautiful journey together.
+        </p>
+        <div class="family-grid">
+          <div class="family">
+            <small>The Groom</small>
+            <p><strong>Raj</strong></p>
+            <p class="parent">Son of<br>Mr. Sukumar Kundu<br>& Mrs. Jaya Kundu</p>
+          </div>
+          <div class="family">
+            <small>The Bride</small>
+            <p><strong>Jaya</strong></p>
+            <p class="parent">Daughter of<br>Mr. Gautam Kundu<br>& Mrs. Ratna Kundu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section events" id="celebrations">
+      <div class="section-inner">
+        <div class="section-title">
+          <div class="bengali">অনুষ্ঠানসূচি</div>
+          <h3>The Celebrations</h3>
+          <div class="rule">✦</div>
+        </div>
+        <div class="event-grid">
+          <article class="event-card">
+            <div class="event-kicker">The Wedding</div>
+            <h4>Wedding Ceremony</h4>
+            <div class="event-date">12 February 2027</div>
+            <p class="venue">Trishnalaya</p>
+            <p>24, Gangapuri Rd, Gangapuri,<br>Sahapara, Purba Putiary,<br>Kolkata, West Bengal 700093</p>
+            <a class="map-btn" href="https://maps.app.goo.gl/Cw3A2e8aKVG1e9xb6" target="_blank" rel="noopener">⌖ &nbsp; View Venue on Map</a>
+          </article>
+          <article class="event-card">
+            <div class="event-kicker">The Celebration Continues</div>
+            <h4>Reception Ceremony</h4>
+            <div class="event-date">14 February 2027</div>
+            <p><strong>7:00 PM onwards</strong></p>
+            <p class="venue">41 Pally Club</p>
+            <p>276, M.G. Road, Haridevpur,<br>Kolkata, West Bengal 700082</p>
+            <a class="map-btn" href="https://maps.app.goo.gl/CgHXjSALsiFwCpmp9" target="_blank" rel="noopener">⌖ &nbsp; View Venue on Map</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-wrap">
+      <h3>Until we say “I do”</h3>
+      <div class="sub">The wedding celebration begins in</div>
+      <div class="countdown" id="weddingCountdown" aria-live="off">
+        <div class="timebox"><strong id="days">--</strong><span>Days</span></div>
+        <div class="timebox"><strong id="hours">--</strong><span>Hours</span></div>
+        <div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section gallery">
+      <div class="section-inner">
+        <div class="section-title">
+          <div class="bengali">ভালোবাসার কিছু মুহূর্ত</div>
+          <h3>Our Wedding Moments</h3>
+          <div class="rule">❧</div>
+        </div>
+        <div class="gallery-grid">
+          <figure><img src="assets/wedding-2.webp" alt="Illustrated Bengali bride and groom celebrating a wedding ritual" loading="lazy"></figure>
+          <figure><img src="assets/wedding-3.webp" alt="Illustrated Bengali couple celebrating their Gaye Holud" loading="lazy"></figure>
+          <figure><img src="assets/wedding-4.webp" alt="Illustrated Bengali couple seated for a traditional ceremony" loading="lazy"></figure>
+          <figure><img src="assets/wedding-1.webp" alt="Illustrated Bengali bride and groom taking wedding vows" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h3>We would be honoured<br>by your presence</h3>
+      <div class="bengali">আপনাদের উপস্থিতি ও আশীর্বাদ আমাদের আনন্দকে পূর্ণতা দেবে।</div>
+      <div class="rule">✦</div>
+      <p class="rsvp">For RSVP</p>
+      <p class="rsvp">6289873498 &nbsp; · &nbsp; 7278432811</p>
+      <div class="contact-actions">
+        <a href="tel:8013688074" aria-label="Call Clickopedia Productions">☎ &nbsp; Call</a>
+        <a href="https://wa.me/918013688074" target="_blank" rel="noopener" aria-label="WhatsApp Clickopedia Productions">◉ &nbsp; WhatsApp</a>
+        <a href="mailto:clickopediaproductions@gmail.com" aria-label="Email Clickopedia Productions">✉ &nbsp; Email</a>
+      </div>
+      <p class="rsvp">8013688074<br>clickopediaproductions@gmail.com</p>
+    </section>
+
+    <footer class="brand">
+      <img src="assets/house-of-tales-logo.png" alt="The House of Tales logo">
+      <p>Crafting stories · Capturing forever</p>
+    </footer>
+    <div class="footer-note">A LITTLE STORY, A LIFETIME OF MEMORIES · THE HOUSE OF TALES</div>
+  </main>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Pause shehnai-style background music" title="Pause / play music" hidden>♫</button>
+
+  <script>
+    // A small original shehnai-inspired ceremonial melody, synthesized locally.
+    // It starts only after the visitor taps "Open the Invitation" (mobile autoplay policy).
+    let audioCtx = null, master = null, musicTimer = null, noteIndex = 0, musicOn = false;
+    const melody = [392,440,494,523,494,440,392,330,392,440,494,587,523,494,440,392,
+                    330,392,440,494,523,587,523,494,440,392,349,392,440,494,440,392];
+    function playNote(freq, start) {
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const shimmer = audioCtx.createGain();
+      osc.type = "sawtooth";
+      overtone.type = "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      overtone.frequency.setValueAtTime(freq * 2.01, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.045, start + 0.09);
+      gain.gain.setValueAtTime(0.035, start + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
+      shimmer.gain.value = 0.22;
+      osc.connect(gain); overtone.connect(shimmer); shimmer.connect(gain);
+      gain.connect(master);
+      osc.start(start); overtone.start(start);
+      osc.stop(start + 0.75); overtone.stop(start + 0.75);
+    }
+    function scheduleMelody() {
+      if (!musicOn || !audioCtx) return;
+      const now = audioCtx.currentTime + 0.04;
+      for (let i = 0; i < 4; i++) {
+        const idx = (noteIndex + i) % melody.length;
+        playNote(melody[idx], now + i * 0.48);
+      }
+      noteIndex = (noteIndex + 4) % melody.length;
+      musicTimer = setTimeout(scheduleMelody, 1850);
+    }
+    async function startMusic() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        master = audioCtx.createGain();
+        master.gain.value = 0.24;
+        master.connect(audioCtx.destination);
+      }
+      await audioCtx.resume();
+      musicOn = true;
+      scheduleMelody();
+      document.getElementById("musicToggle").textContent = "♫";
+      document.getElementById("musicToggle").setAttribute("aria-label", "Pause background music");
+    }
+    function stopMusic() {
+      musicOn = false;
+      clearTimeout(musicTimer);
+      if (master && audioCtx) master.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+      document.getElementById("musicToggle").textContent = "♪";
+      document.getElementById("musicToggle").setAttribute("aria-label", "Play background music");
+    }
+    document.getElementById("openInvite").addEventListener("click", async () => {
+      document.getElementById("opening").classList.add("hidden");
+      document.getElementById("musicToggle").hidden = false;
+      try { await startMusic(); } catch (e) { /* invitation still opens if audio is unavailable */ }
+      setTimeout(() => document.getElementById("opening").remove(), 1000);
+    });
+    document.getElementById("musicToggle").addEventListener("click", async () => {
+      if (musicOn) stopMusic();
+      else {
+        if (master && audioCtx) master.gain.setTargetAtTime(0.24, audioCtx.currentTime, 0.12);
+        await startMusic();
+      }
+    });
+
+    // Local Kolkata time, countdown to the wedding date (12 February 2027).
+    const weddingDate = new Date("2027-02-12T00:00:00+05:30").getTime();
+    function updateCountdown() {
+      let diff = weddingDate - Date.now();
+      if (diff < 0) diff = 0;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("days").textContent = d;
+      document.getElementById("hours").textContent = String(h).padStart(2,"0");
+      document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+      document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+      if (weddingDate - Date.now() <= 0) {
+        document.querySelector(".countdown-wrap h3").textContent = "The celebrations are here!";
+        document.querySelector(".countdown-wrap .sub").textContent = "Wishing Raj & Jaya a lifetime of happiness";
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
